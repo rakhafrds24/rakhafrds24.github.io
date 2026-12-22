@@ -1,0 +1,1 @@
+Tiga audio instrumental orisinal yang dibuat khusus untuk portofolio ini melalui sintesis musik komputer. Tidak menggunakan sampel atau rekaman lagu komersial. Gunakan kontrol pemutar untuk memulai dan menghentikan musik. Kamu dapat menggantinya dengan audio lain yang kamu miliki atau diizinkan untuk publikasikan.
