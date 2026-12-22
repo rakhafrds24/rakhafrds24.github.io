@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rakha Firdaus — Information Systems student, web developer and business enthusiast in Jakarta, Indonesia.">
+<title>RAKA — Personal Universe</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="config.js" defer></script><script src="data.js" defer></script><script src="api.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="shell nav"><a class="brand" href="#home" aria-label="Raka home"><i></i> RAKA<span>®</span></a>
+<button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+<nav id="nav"><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#journey">Experience</a><a href="#projects">Projects</a><a href="#business">Business</a><a href="#contact">Contact</a></nav>
+<a class="btn btn-dark nav-cv" href="resume.html" id="header-cv"><span class="download-symbol">↓</span> Résumé</a></div></header>
+<main>
+<section id="home" class="shell hero">
+<div class="hero-content"><div class="hand hero-hand">Hey, I'm <span>⤵</span></div><h1 id="hero-name">RAKHA<br>FIRDAUS<span class="dot">.</span></h1><div class="hero-line"></div><p class="hero-role" id="hero-role">Information Systems Student,<br>Business Enthusiast &amp; Web Developer.</p><p id="hero-bio" class="hero-bio"></p>
+<div class="actions"><a class="btn btn-lime" href="#projects">Explore My Work</a><a class="btn btn-outline" id="hero-cv" href="resume.html">↓ &nbsp; View Résumé</a></div>
+<div class="hero-meta"><span class="pin-icon">⌖</span> Jakarta, Indonesia <span class="separator"></span><span id="jakarta-time">WIB · UTC+7</span></div></div>
+<div class="hero-visual"><span class="hero-spark" aria-hidden="true">✳</span><div class="grid-texture"></div><div class="lime-shape"></div><div class="portrait-wrap"><img id="hero-photo" src="assets/raka.webp" alt="Rakha Firdaus outdoors wearing sunglasses"></div><div class="sticker hand">build.<br>learn.<br>create.<br>repeat.</div><span class="star" aria-hidden="true">✦</span><div class="photo-tag">CURIOUS BY NATURE <b>✳</b></div></div>
+</section>
+<div class="ticker" aria-hidden="true"><div>BUILDING <b>✳</b> LEARNING <b>✳</b> CREATING <b>✳</b> MAKING IT HAPPEN <b>✳</b> BUILDING <b>✳</b> LEARNING <b>✳</b> CREATING <b>✳</b> MAKING IT HAPPEN <b>✳</b></div></div>
+<section id="about" class="shell section about-grid">
+<div class="polaroid"><div class="tape"></div><img id="about-photo" src="assets/raka.webp" alt="Portrait of Raka"><div class="hand">That's me! <span>↗</span></div></div>
+<div class="about-copy"><div class="eyebrow"><i></i> About me</div><h2>More about me<span class="dot">.</span></h2><p id="about-text"></p><p id="about-extra"></p><div id="interests" class="chips"></div></div>
+<div class="facts"><div><span class="fact-icon">◈</span><strong>Student</strong><span>Information Systems</span></div><div><span class="fact-icon">▣</span><strong>Internship</strong><span>Business Development</span></div><div><span class="fact-icon">✳</span><strong id="project-count">4</strong><span>Featured projects</span></div><div><span class="fact-icon">⌘</span><strong>Builder</strong><span>Business &amp; tech</span></div></div>
+</section>
+<section id="journey" class="shell section journey-grid">
+<div><div class="eyebrow"><i></i> My journey</div><h2>Experience &amp;<br>Education<span class="dot">.</span></h2></div><div class="timeline" id="timeline"></div>
+</section>
+<section id="projects" class="shell section">
+<div class="section-head"><div><div class="eyebrow"><i></i> My projects</div><h2>Things I've built<span class="dot">.</span></h2><p>From ideas and experiments to real-world applications.</p></div><div class="filters" id="filters" aria-label="Filter projects"></div></div>
+<div id="project-grid" class="project-grid"></div><p id="empty-projects" hidden>No projects in this category yet.</p>
+</section>
+<section class="shell section split-section" id="business"><div><div class="eyebrow"><i></i> My business</div><h2>My businesses<span class="dot">.</span></h2><p>What I'm building outside the classroom.</p><div id="business-list" class="business-list"></div></div><div class="skills-section"><div class="eyebrow"><i></i> My skills</div><h2>What I use<span class="dot">.</span></h2><p>Tools I work and experiment with.</p><div id="skills" class="skills"></div></div></section>
+<section class="shell contact-wrap" id="contact"><div class="contact-card"><div><div class="eyebrow"><i></i> Say hello</div><h2>Let's connect<span class="dot">.</span></h2></div><p>Have a project idea, business opportunity, or just want to say hi? Let's talk.</p><div class="contact-actions" id="contact-actions"></div></div><footer><a class="brand tiny" href="#home"><i></i> RAKA<span>®</span></a><span>Made with curiosity in Jakarta.</span><a href="admin.html" class="admin-link">Admin dashboard</a></footer></section>
+</main>
+<dialog id="project-dialog" class="project-dialog"><div id="dialog-content"></div><button class="close-dialog" aria-label="Close project">×</button></dialog>
+<dialog id="contact-dialog" class="project-dialog"><div class="dialog-inner"><div class="eyebrow"><i></i> Connect</div><h2>Say hello!</h2><p>Personal contact links haven't been added yet. You can reach me through the businesses below.</p><div class="actions"><a href="https://www.instagram.com/rainywashsteam/" target="_blank" rel="noopener" class="btn btn-lime">Rainy Wash Steam</a><a href="https://www.instagram.com/rainyfeelgames/" target="_blank" rel="noopener" class="btn btn-outline">RainyFeel Games</a></div></div><button class="close-dialog" aria-label="Close contact">×</button></dialog>
+<noscript><p class="shell">Please enable JavaScript to view project details.</p></noscript>
+</body></html>
