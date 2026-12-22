@@ -4,6 +4,43 @@ const $=x=>document.getElementById(x);
 let portfolio,filter='Semua';
 const text=(id,value)=>{$(id).textContent=value||''};
 const symbolFor={Laravel:['L','#f43a2d'],PHP:['php','#777bb4'],MySQL:['My','#00658a'],Tailwind:['〜','#0ea5e9'],HTML:['5','#f06529'],CSS:['3','#1463c5'],JavaScript:['JS','#b79500'],Excel:['X','#237a45'],Word:['W','#2759a5'],GitHub:['GH','#222']};
+// Brand icons are loaded as images, not glyphs or icon fonts.
+// Devicon (MIT) and selfh.st/icons (CC BY 4.0); marks belong to their owners.
+const devLogo=(slug)=>[
+ 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/'+slug+'/'+slug+'-original.svg',
+ 'https://api.iconify.design/devicon/'+slug+'.svg'
+];
+const selfLogo=(slug)=>[
+ 'https://api.iconify.design/selfhst/'+slug+'.svg',
+ 'https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/'+slug+'.svg'
+];
+const skillLogos={
+ laravel:devLogo('laravel'),php:devLogo('php'),mysql:devLogo('mysql'),
+ tailwind:devLogo('tailwindcss'),tailwindcss:devLogo('tailwindcss'),
+ html:devLogo('html5'),html5:devLogo('html5'),css:devLogo('css3'),css3:devLogo('css3'),
+ javascript:devLogo('javascript'),js:devLogo('javascript'),github:devLogo('github'),
+ excel:selfLogo('microsoft-excel'),microsoftexcel:selfLogo('microsoft-excel'),msexcel:selfLogo('microsoft-excel'),
+ word:selfLogo('microsoft-word'),microsoftword:selfLogo('microsoft-word'),msword:selfLogo('microsoft-word'),
+ canva:devLogo('canva'),metaads:selfLogo('meta'),meta:selfLogo('meta'),facebookads:selfLogo('meta'),
+ photoshop:devLogo('photoshop'),adobephotoshop:devLogo('photoshop'),capcut:selfLogo('capcut'),vscode:devLogo('vscode')
+};
+function skillCard(skill){
+ const name=String(skill||'').trim(),key=name.toLowerCase().replace(/[^a-z0-9]/g,'');
+ const mark=symbolFor[name]||[name.slice(0,2).toUpperCase(),'#292929'];
+ const urls=skillLogos[key];
+ const icon=urls?'<img class="skill-logo-image" src="'+E(urls[0])+'" data-alt-src="'+E(urls[1])+'" data-letter="'+E(mark[0])+'" alt="" width="34" height="34" style="display:block;width:34px;height:34px;object-fit:contain" decoding="async" referrerpolicy="no-referrer">':E(mark[0]);
+ return '<div class="skill"><span class="skill-icon" aria-hidden="true" style="color:'+mark[1]+'">'+icon+'</span><span>'+E(name)+'</span></div>';
+}
+function bindSkillFallbacks(){
+ $('skills').querySelectorAll('.skill-logo-image').forEach(img=>{
+  const onError=()=>{
+   if(img.dataset.altSrc){const fallback=img.dataset.altSrc;img.removeAttribute('data-alt-src');img.src=fallback}
+   else if(img.parentElement)img.parentElement.textContent=img.dataset.letter||'';
+  };
+  img.addEventListener('error',onError);
+  if(img.complete&&!img.naturalWidth)onError();
+ });
+}
 function preview(p){
  const image=U(p.image,true);
  if(image)return '<div class="project-art"><img src="'+E(image)+'" alt="'+E(p.title)+' gambar proyek" loading="lazy"></div>';
@@ -33,7 +70,7 @@ function render(data){
  
  $('timeline').innerHTML=(p.journey||[]).map(j=>'<article class="timeline-item"><div><h3>'+E(j.title)+'</h3><p>'+E(j.organization)+'</p><p class="detail">'+E(j.detail)+'</p></div><div class="timeline-meta"><span>'+E(j.date)+'</span><span class="pill">'+E(j.label)+'</span></div></article>').join('');
  $('business-list').innerHTML=(p.businesses||[]).map(b=>{const link=U(b.link);const logo=U(b.logo,true);const tag=link?'a':'div';return '<'+tag+' class="business-item" '+(link?'href="'+E(link)+'" target="_blank" rel="noopener"':'')+'><span class="business-symbol'+(logo?' has-logo':'')+'">'+(logo?'<img src="'+E(logo)+'" alt="" loading="lazy">':E(b.symbol||String(b.name||'').slice(0,2).toUpperCase()))+'</span><div><strong>'+E(b.name)+'</strong><small>'+E(b.detail)+'</small></div>'+(link?'<span class="external">↗</span>':'')+'</'+tag+'>'}).join('');
- $('skills').innerHTML=(p.skills||[]).map(s=>{const icon=symbolFor[s]||[s.slice(0,2).toUpperCase(),'#292929'];return '<div class="skill"><span class="skill-icon" style="color:'+icon[1]+'">'+E(icon[0])+'</span><span>'+E(s)+'</span></div>'}).join('');
+ $('skills').innerHTML=(p.skills||[]).map(skillCard).join('');bindSkillFallbacks();
  const cv=U(p.cv);if(cv){['header-cv','hero-cv'].forEach(id=>{$(id).href=cv;$(id).target='_blank';$(id).rel='noopener';$(id).textContent='↓ Unduh CV'})}
  const email=String(p.email||'').trim();const instagram=U(p.instagram);let contacts='';
  if(instagram)contacts+='<a class="btn btn-lime" href="'+E(instagram)+'" target="_blank" rel="noopener">Hubungi via Instagram</a>';

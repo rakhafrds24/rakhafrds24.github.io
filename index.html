@@ -7,20 +7,21 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <script src="config.js" defer></script><script src="data.js" defer></script><script src="api.js" defer></script><script src="app.js" defer></script><script src="fun.js" defer></script>
+<script src="certificates.js" defer></script>
 </head>
 <body>
-<header class="site-header"><div class="shell nav"><a class="brand" href="#home" aria-label="Beranda Raka"><i></i> Portofolio Rakha Firdaus<span>®</span></a>
+<header class="site-header"><div class="shell nav"><a class="brand" href="#home" aria-label="Beranda Raka"><i></i> Portofolio <span>®</span></a>
 <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span></button>
-<nav id="nav"><a class="active" href="#home">Beranda</a><a href="#about">Tentang</a><a href="#journey">Pengalaman</a><a href="#projects">Proyek</a><a href="#business">Bisnis</a><a href="#fun">Santai</a><a href="#contact">Kontak</a></nav>
+<nav id="nav"><a class="active" href="#home">Beranda</a><a href="#about">Tentang</a><a href="#journey">Pengalaman</a><a href="#projects">Proyek</a><a href="#business">Keahlian</a><a href="#fun">Santai</a><a href="#contact">Kontak</a></nav>
 <a class="btn btn-dark nav-cv" href="resume.html" id="header-cv"><span class="download-symbol">↓</span> CV Saya</a></div></header>
 <main>
 <section id="home" class="shell hero">
 <div class="hero-content"><div class="hand hero-hand">Halo, saya <span>⤵</span></div><h1 id="hero-name">RAKHA<br>FIRDAUS<span class="dot">.</span></h1><div class="hero-line"></div><p class="hero-role" id="hero-role">Mahasiswa Sistem Informasi,<br>Pengembang Web &amp; Pegiat Bisnis.</p><p id="hero-bio" class="hero-bio"></p>
 <div class="actions"><a class="btn btn-lime" href="#projects">Lihat Proyek Saya</a><a class="btn btn-outline" id="hero-cv" href="resume.html">↓ &nbsp; Lihat CV</a></div>
 <div class="hero-meta"><span class="pin-icon">⌖</span> Jakarta, Indonesia <span class="separator"></span><span id="jakarta-time">WIB · UTC+7</span></div></div>
-<div class="hero-visual"><span class="hero-spark" aria-hidden="true">✳</span><div class="grid-texture"></div><div class="lime-shape"></div><div class="portrait-wrap"><img id="hero-photo" src="assets/raka.webp" alt="Rakha Firdaus mengenakan kacamata hitam di luar ruangan"></div><div class="sticker hand">belajar.<br>berkarya.<br>berproses.<br>ulangi.</div><span class="star" aria-hidden="true">✦</span><div class="photo-tag">SELALU INGIN TAHU <b>✳</b></div></div>
+<div class="hero-visual"><span class="hero-spark" aria-hidden="true"><span class="spark-icon" aria-hidden="true"></span></span><div class="grid-texture"></div><div class="lime-shape"></div><div class="portrait-wrap"><img id="hero-photo" src="assets/raka.webp" alt="Rakha Firdaus mengenakan kacamata hitam di luar ruangan"></div><div class="sticker hand">belajar.<br>berkarya.<br>berproses.<br>ulangi.</div><span class="star" aria-hidden="true">✦</span><div class="photo-tag">SELALU INGIN TAHU <b><span class="spark-icon" aria-hidden="true"></span></b></div></div>
 </section>
-<div class="ticker" aria-hidden="true"><div>BELAJAR <b>✳</b> BERKARYA <b>✳</b> BEREKSPERIMEN <b>✳</b> WUJUDKAN IDE <b>✳</b> BELAJAR <b>✳</b> BERKARYA <b>✳</b> BEREKSPERIMEN <b>✳</b> WUJUDKAN IDE <b>✳</b></div></div>
+<div class="ticker" aria-hidden="true"><div>BELAJAR <b><span class="spark-icon" aria-hidden="true"></span></b> BERKARYA <b><span class="spark-icon" aria-hidden="true"></span></b> BEREKSPERIMEN <b><span class="spark-icon" aria-hidden="true"></span></b> WUJUDKAN IDE <b><span class="spark-icon" aria-hidden="true"></span></b> BELAJAR <b><span class="spark-icon" aria-hidden="true"></span></b> BERKARYA <b><span class="spark-icon" aria-hidden="true"></span></b> BEREKSPERIMEN <b><span class="spark-icon" aria-hidden="true"></span></b> WUJUDKAN IDE <b><span class="spark-icon" aria-hidden="true"></span></b></div></div>
 <section id="about" class="shell section about-grid">
 <div class="polaroid"><div class="tape"></div><img id="about-photo" src="assets/raka.webp" alt="Potret Raka"><div class="hand">Itu saya! <span>↗</span></div></div>
 <div class="about-copy"><div class="eyebrow"><i></i> Tentang saya</div><h2>Kenalan lebih dekat<span class="dot">.</span></h2><p id="about-text"></p><p id="about-extra"></p><div id="interests" class="chips"></div></div>
@@ -38,16 +39,16 @@
 <div class="fun-grid">
 <article class="music-card" aria-labelledby="music-heading">
 <div class="fun-card-title"><div><h3 id="music-heading">Playlist saya</h3><p>Musik instrumental untuk menemani aktivitas.</p></div><span id="music-state" class="music-state" aria-live="polite">Siap diputar</span></div>
-<div class="now-playing"><div class="record-art" id="record-art" aria-hidden="true"><div class="record-disc"><div class="record-core">✳</div></div></div><div class="now-info"><span class="now-label">Sedang dipilih</span><strong id="track-title">Hujan di Jakarta</strong><span id="track-artist">Instrumental orisinal</span><div class="wave-bars" id="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="now-playing"><div class="record-art" id="record-art" aria-hidden="true"><div class="record-disc"><div class="record-core"><span class="spark-icon" aria-hidden="true"></span></div></div></div><div class="now-info"><span class="now-label">Sedang dipilih</span><strong id="track-title">Hujan di Jakarta</strong><span id="track-artist">Instrumental orisinal</span><div class="wave-bars" id="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
 <audio id="music-audio" preload="metadata"></audio>
 <div class="seek-row"><span id="current-time">0:00</span><input id="music-seek" type="range" min="0" max="100" value="0" step=".1" aria-label="Posisi musik"><span id="duration-time">0:00</span></div>
 <div class="music-controls"><button type="button" class="music-icon" id="prev-track" aria-label="Lagu sebelumnya">|◀</button><button type="button" class="music-play" id="play-music" aria-label="Putar musik">▶</button><button type="button" class="music-icon" id="next-track" aria-label="Lagu berikutnya">▶|</button><label class="volume-control"><span aria-hidden="true">♪</span><input type="range" min="0" max="1" step=".05" value=".65" id="music-volume" aria-label="Volume musik"></label></div>
 <div class="playlist" id="playlist"></div><p class="music-help" id="music-message" role="status">Tekan putar untuk mulai mendengarkan.</p>
 </article>
 <article class="game-card" aria-labelledby="game-heading">
-<div class="fun-card-title"><div><h3 id="game-heading">Lime Flight</h3><p>Terbang melewati atap dan awan. Sejauh apa kamu bisa terbang?</p></div><span class="game-icon" aria-hidden="true">✳</span></div>
+<div class="fun-card-title"><div><h3 id="game-heading">Lime Flight</h3><p>Terbang melewati atap dan awan. Sejauh apa kamu bisa terbang?</p></div><span class="game-icon" aria-hidden="true"><span class="spark-icon" aria-hidden="true"></span></span></div>
 <div class="game-stats"><div><span>Skor</span><strong id="game-score">0</strong></div><div><span>Level</span><strong id="flight-level">1</strong></div><div><span>Rekor</span><strong id="game-best">0</strong></div></div>
-<div class="flight-board"><canvas id="flight-canvas" width="480" height="340" tabindex="0" aria-label="Lime Flight: klik, tap, atau tekan Spasi untuk terbang" aria-describedby="game-message">Browser ini tidak mendukung permainan Canvas.</canvas><div id="flight-overlay" class="flight-overlay"><div class="flight-overlay-content"><span class="flight-mark">✳</span><strong id="flight-overlay-title">Siap terbang?</strong><span id="flight-overlay-copy">Lewati rintangan dan pecahkan rekor!</span><button class="btn btn-lime" id="flight-overlay-start" type="button">Mulai</button></div></div></div>
+<div class="flight-board"><canvas id="flight-canvas" width="480" height="340" tabindex="0" aria-label="Lime Flight: klik, tap, atau tekan Spasi untuk terbang" aria-describedby="game-message">Browser ini tidak mendukung permainan Canvas.</canvas><div id="flight-overlay" class="flight-overlay"><div class="flight-overlay-content"><span class="flight-mark"><span class="spark-icon" aria-hidden="true"></span></span><strong id="flight-overlay-title">Siap terbang?</strong><span id="flight-overlay-copy">Lewati rintangan dan pecahkan rekor!</span><button class="btn btn-lime" id="flight-overlay-start" type="button">Mulai</button></div></div></div>
 <div class="game-footer"><button class="btn btn-lime" id="game-start" type="button">Mulai permainan</button><p id="game-message" role="status">Klik / tap area game atau tekan Spasi untuk mengepakkan sayap. Rekor tersimpan di perangkat ini.</p></div>
 </article>
 </div>

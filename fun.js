@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id),A=PortfolioAPI,E=A.escape,U=A.safeUrl;
 const audio=$('music-audio'),play=$('play-music'),prev=$('prev-track'),next=$('next-track'),seek=$('music-seek'),volume=$('music-volume');
 let tracks=[],current=0,initialized=false,musicVisible=false;
+let autoPending=true, autoGeneration=0;
 function fmt(n){n=Number.isFinite(n)?Math.max(0,Math.floor(n)):0;return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
 function dockUI(){const dock=$('mini-music');dock.hidden=audio.paused||audio.ended||musicVisible||!tracks.length;$('mini-track').textContent=tracks[current]?.title||'Musik'}
 function buttonUI(){
@@ -18,6 +19,37 @@ function renderPlaylist(){
  buttonUI()
 }
 async function startAudio(){if(!tracks.length)return;try{await audio.play();$('music-message').textContent='Musik akan terus diputar saat kamu menggulir halaman.'}catch(e){$('music-message').textContent='Musik belum dapat diputar. Coba lagi atau pilih lagu lain.';buttonUI()}}
+// Try playback on arrival; browsers may require one real visitor interaction.
+function removeAutoListener(){document.removeEventListener('click',unlockPlayback,true)}
+function stopAuto(){autoPending=false;removeAutoListener()}
+function unlockPlayback(event){
+ if(!autoPending)return;
+ stopAuto();
+ // Keep the existing manual player controls in charge of their own actions.
+ if(event.target?.closest?.('#play-music, #mini-pause, .playlist-track'))return;
+ if(tracks.length&&audio.paused)startAudio();
+}
+async function tryAuto(){
+ const generation=++autoGeneration;
+ removeAutoListener();
+ if(!autoPending||!tracks.length)return;
+ try{
+  await audio.play();
+  if(generation===autoGeneration){
+   stopAuto();
+   $('music-message').textContent='Musik akan terus diputar saat kamu menggulir halaman.';
+  }
+ }catch(error){
+  if(generation!==autoGeneration||!autoPending)return;
+  if(error.name==='NotAllowedError'){
+   $('music-message').textContent='Ketuk halaman atau tombol putar untuk memulai musik.';
+   document.addEventListener('click',unlockPlayback,true);
+  }else if(error.name!=='AbortError'){
+   $('music-message').textContent='Musik belum dapat diputar. Silakan pilih lagu.';
+  }
+  buttonUI();
+ }
+}
 function choose(i,autoplay=false){
  if(!tracks.length)return;current=(i+tracks.length)%tracks.length;
  const t=tracks[current];audio.pause();audio.src=t.source;audio.load();
@@ -29,18 +61,19 @@ function choose(i,autoplay=false){
 function initialize(list){
  const valid=(Array.isArray(list)?list:[]).filter(t=>t&&t.title&&U(t.source)).map(t=>({...t,source:U(t.source)}));
  // Avoid restarting a song if the same data is delivered again.
- if(initialized&&JSON.stringify(valid)===JSON.stringify(tracks))return;initialized=true;
+ if(initialized&&JSON.stringify(valid)===JSON.stringify(tracks))return;
+ const wasPlaying=initialized&&!audio.paused;initialized=true;
  audio.pause();tracks=valid;current=0;
- if(tracks.length)choose(0,false);
+ if(tracks.length){choose(0,false);if(autoPending)tryAuto();else if(wasPlaying)startAudio()}
  else{$('track-title').textContent='Belum ada lagu';$('track-artist').textContent='Tambahkan lagu di dashboard admin.';$('music-message').textContent='Playlist kosong.';audio.removeAttribute('src');audio.load();renderPlaylist()}
 }
 audio.volume=Number(volume.value);
-$('mini-pause').addEventListener('click',()=>audio.pause());
+$('mini-pause').addEventListener('click',()=>{stopAuto();audio.pause()});
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{musicVisible=entries[0].isIntersecting;dockUI()},{threshold:.2}).observe(document.querySelector('.music-card'));
-play.addEventListener('click',()=>{if(audio.paused)startAudio();else audio.pause()});
+play.addEventListener('click',()=>{stopAuto();if(audio.paused)startAudio();else audio.pause()});
 prev.addEventListener('click',()=>choose(current-1,!audio.paused));next.addEventListener('click',()=>choose(current+1,!audio.paused));
 $('playlist').addEventListener('click',e=>{const b=e.target.closest('button[data-track]');if(!b)return;const i=Number(b.dataset.track);if(i===current){if(audio.paused)startAudio();else audio.pause()}else choose(i,true)});
-audio.addEventListener('play',buttonUI);audio.addEventListener('pause',buttonUI);
+audio.addEventListener('play',()=>{stopAuto();buttonUI()});audio.addEventListener('pause',buttonUI);
 audio.addEventListener('ended',()=>choose(current+1,true));
 audio.addEventListener('loadedmetadata',()=>{$('duration-time').textContent=fmt(audio.duration)});
 audio.addEventListener('timeupdate',()=>{$('current-time').textContent=fmt(audio.currentTime);if(audio.duration&&Number.isFinite(audio.duration))seek.value=100*audio.currentTime/audio.duration});
