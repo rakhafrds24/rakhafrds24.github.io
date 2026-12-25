@@ -1,0 +1,268 @@
+/* RAKA — Cinematic project carousel
+   Enhances the existing project carousel without changing its data,
+   filters, detail dialogs, or navigation logic. */
+
+/* 2 full cards with a small preview of the next card. */
+#projects #project-grid.raka-project-track {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 18px;
+    padding: 9px 3px 14px;
+    scroll-padding-inline: 3px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#projects #project-grid.raka-project-track::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+#projects #project-grid.raka-project-track > .project-card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 calc((100% - 36px) / 2.18);
+    min-width: 0;
+    max-width: none;
+    width: auto;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    border: 1px solid var(--ink, #171717);
+    border-radius: 27px;
+    background: var(--white, #fffdfa);
+    color: var(--ink, #171717);
+    box-shadow: 0 3px 0 #dedbcf;
+    scroll-snap-align: start;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+/* A full-width visual stage, sized uniformly across the carousel. */
+#projects #project-grid.raka-project-track .project-art {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: 11px;
+    border-radius: 26px 26px 0 0;
+    border-bottom: 1px solid var(--line, #d7d3c9);
+}
+#projects #project-grid.raka-project-track .project-art:has(> img) {
+    background: linear-gradient(135deg, #e9eae3, #dce4df);
+}
+#projects #project-grid.raka-project-track .project-art > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .55);
+    transition: transform .45s cubic-bezier(.2,.65,.3,1);
+}
+#projects #project-grid.raka-project-track .project-art .mini-browser {
+    border-radius: 16px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+#projects #project-grid.raka-project-track .project-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: clamp(17px, 2vw, 25px);
+    min-width: 0;
+    width: 100%;
+}
+#projects #project-grid.raka-project-track .project-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+    margin-bottom: 13px;
+    width: 100%;
+}
+#projects #project-grid.raka-project-track .project-row .pill {
+    display: inline-flex;
+    max-width: calc(100% - 48px);
+    padding: 5px 10px;
+    border: 1px solid #b9c68a;
+    border-radius: 100px;
+    background: #edf3d3;
+    color: #333827;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#projects #project-grid.raka-project-track .launch-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 39px;
+    height: 39px;
+    width: 39px;
+    border-radius: 50%;
+    border: 1px solid var(--ink, #171717);
+    color: var(--ink, #171717);
+    background: var(--lime, #d5fa33);
+    font-size: 22px;
+    line-height: 1;
+    transition: transform .24s ease, background .24s ease;
+}
+#projects #project-grid.raka-project-track .project-body h3 {
+    margin: 0 0 8px;
+    color: var(--ink, #171717);
+    font-size: clamp(21px, 2.15vw, 30px);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+}
+#projects #project-grid.raka-project-track .project-body p {
+    margin: 0 0 20px;
+    color: var(--muted, #62625b);
+    font-size: clamp(14px, 1.2vw, 16px);
+    line-height: 1.58;
+    overflow-wrap: anywhere;
+}
+#projects #project-grid.raka-project-track .stacks {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+}
+#projects #project-grid.raka-project-track .stacks span {
+    border: 1px solid #d7d5ca;
+    color: #414339;
+    background: #f4f2e9;
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 100px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+/* One indicator only: retain the existing JS progress and arrows. */
+#projects .raka-project-nav {
+    gap: 14px;
+    margin-top: 10px;
+    align-items: center;
+}
+#projects .raka-project-nav .raka-project-progress {
+    height: 5px;
+    border-radius: 100px;
+    background: #dbdace;
+}
+#projects .raka-project-nav .raka-project-progress > span {
+    background: #829b21;
+    transition: width .16s ease, left .16s ease;
+}
+#projects .raka-project-nav .raka-project-arrow {
+    width: 44px;
+    height: 44px;
+}
+#projects #project-grid.raka-project-track > .project-card:focus-visible {
+    outline: 3px solid #789c0c;
+    outline-offset: -3px;
+    box-shadow: 0 5px 0 var(--lime, #d5fa33);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    #projects #project-grid.raka-project-track > .project-card:hover {
+        transform: translateY(-4px);
+        border-color: #738f17;
+        box-shadow: 0 6px 0 var(--lime, #d5fa33);
+    }
+    #projects #project-grid.raka-project-track > .project-card:hover .project-art > img {
+        transform: scale(1.035);
+    }
+    #projects #project-grid.raka-project-track > .project-card:hover .launch-icon {
+        transform: rotate(8deg);
+        background: #e7fb98;
+    }
+}
+
+/* If a filter leaves only one or two projects, don't force a fake peek. */
+@media (min-width: 901px) {
+    #projects #project-grid.raka-project-track:not(:has(> .project-card:nth-child(3))) > .project-card {
+        flex-basis: calc((100% - 18px) / 2);
+    }
+}
+@media (max-width: 900px) {
+    #projects #project-grid.raka-project-track > .project-card {
+        flex-basis: 63%;
+        border-radius: 24px;
+    }
+    #projects #project-grid.raka-project-track .project-art {
+        border-radius: 23px 23px 0 0;
+    }
+}
+@media (max-width: 560px) {
+    #projects #project-grid.raka-project-track {
+        gap: 13px;
+        padding: 6px 2px 12px;
+        scroll-padding-inline: 2px;
+    }
+    #projects #project-grid.raka-project-track > .project-card {
+        flex-basis: 84%;
+        border-radius: 22px;
+    }
+    #projects #project-grid.raka-project-track .project-art {
+        padding: 8px;
+        border-radius: 21px 21px 0 0;
+    }
+    #projects #project-grid.raka-project-track .project-art > img {
+        border-radius: 13px;
+    }
+    #projects #project-grid.raka-project-track .project-body {
+        padding: 16px;
+    }
+    #projects #project-grid.raka-project-track .project-row {
+        margin-bottom: 10px;
+    }
+    #projects #project-grid.raka-project-track .launch-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        font-size: 19px;
+    }
+    #projects #project-grid.raka-project-track .project-body h3 {
+        font-size: 23px;
+    }
+    #projects #project-grid.raka-project-track .project-body p {
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+    #projects #project-grid.raka-project-track .stacks span {
+        font-size: 11px;
+        padding: 3px 8px;
+    }
+    #projects .raka-project-nav { gap: 9px; }
+    #projects .raka-project-nav .raka-project-arrow { height: 39px; width: 39px; }
+}
+#projects #project-grid.raka-project-track > .project-card:only-child {
+    flex-basis: min(100%, 570px);
+}
+@media (prefers-reduced-motion: reduce) {
+    #projects #project-grid.raka-project-track > .project-card,
+    #projects #project-grid.raka-project-track .project-art > img,
+    #projects #project-grid.raka-project-track .launch-icon,
+    #projects .raka-project-nav .raka-project-progress > span {
+        transition: none !important;
+        transform: none !important;
+    }
+}

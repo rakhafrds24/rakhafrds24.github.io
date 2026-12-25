@@ -1,0 +1,20 @@
+RAKA — GALERI FOTO DETAIL PROYEK
+
+1. Ekstrak ZIP. Backup hero-social.js dan admin.js dari folder project.
+2. Replace kedua file tersebut dengan versi ZIP ini (sejajar index.html dan admin.html).
+   hero-social.js sudah memuat Website Credits, popup Sertifikat, doodle arrow, dan penghapusan footer lama.
+   admin.js sudah memuat menu Galeri Foto dan Sertifikat. Backup jika ada perubahan kode manual setelah versi tersebut.
+3. Refresh Live Server (Ctrl + F5).
+4. Dashboard admin -> Proyek -> Edit salah satu proyek.
+   Di bawah thumbnail terdapat Galeri foto proyek. Pilih beberapa screenshot sekaligus, atau masukkan URL/path aset.
+   Thumbnail adalah gambar pertama; maksimal lima foto tambahan. Bisa diberi keterangan, diurutkan, atau dihapus.
+   Klik Simpan proyek. Foto asli tidak ditimpa. Foto unggahan diperkecil otomatis.
+   Untuk banyak screenshot, lebih baik simpan file WebP/JPG di assets/proyek/ dan masukkan path-nya,
+   agar penyimpanan lokal tidak penuh. Upload file aset tersebut ke GitHub juga.
+5. Buka halaman utama, pilih proyek. Geser foto kiri atau kanan dengan sentuhan (HP) atau drag mouse (PC).
+   Keyboard: fokus galeri lalu panah kiri/kanan. Jika hanya satu foto, detail lama tetap tampil.
+6. Ringkasan -> Ekspor data.js publik. Periksa data, lalu replace data.js dengan hasil ekspor yang terbaru.
+7. Upload hero-social.js, admin.js, data.js, dan file aset tambahan ke GitHub.
+   Tidak perlu mengganti portfolio-folders.js, welcome-motion.js, gallery-swipe.js, musik, atau reset dashboard.
+
+Tidak ada foto proyek contoh yang ditambahkan. Foto tambahan berasal dari dashboard admin.

@@ -242,3 +242,103 @@ body #contact .contact-card.raka-contact-card
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+#home .raka-intro-about {
+    display: none !important;
+}
+
+#raka-welcome .rw-brand {
+    display: none !important;
+}
+
+#raka-welcome .rw-header {
+    justify-content: flex-end !important;
+}
+
+#journey .raka-journey-column .raka-journey-toggle {
+    width: fit-content;
+    margin: 12px auto 0;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: #535b35;
+    gap: 5px;
+    font-size: 13px;
+}
+
+#journey .raka-journey-column .raka-journey-toggle-icon {
+    background: transparent;
+    border: none;
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
+}
+
+#journey .raka-journey-column .raka-journey-toggle:hover {
+    background: transparent;
+    color: #171717;
+    text-decoration: underline;
+}
+
+/* Hilangkan ikon di samping judul proyek */
+#projects.raka-wall-ready #project-grid .launch-icon {
+    display: none !important;
+}
+
+#projects.raka-wall-ready #project-grid .project-body h3 {
+    padding-right: 0 !important;
+}
+
+/* Tombol lihat semua di tengah garis */
+#projects.raka-wall-ready .raka-wall-controls {
+    justify-content: center;
+    flex-wrap: nowrap;
+    border-top: none;
+    gap: 14px;
+}
+
+#projects .raka-wall-count {
+    display: none !important;
+}
+
+#projects.raka-wall-ready .raka-wall-controls::before,
+#projects.raka-wall-ready .raka-wall-controls::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #d7d3c9;
+}
+
+#projects.raka-wall-ready .raka-wall-more {
+    background: transparent;
+    border: none;
+    padding: 8px 0;
+    color: #171717;
+}
+
+#projects.raka-wall-ready .raka-wall-more:hover {
+    background: transparent;
+    text-decoration: underline;
+}
+
+#projects.raka-wall-ready .raka-wall-controls {
+    border: none;
+    justify-content: center;
+}
+
+#projects.raka-wall-ready .raka-wall-controls::before,
+#projects.raka-wall-ready .raka-wall-controls::after {
+    display: none;
+}
+
+#projects.raka-wall-ready .raka-wall-more {
+    background: #e9f3bd;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 100px;
+}
+
+#projects.raka-wall-ready .raka-wall-more:hover {
+    background: #d5fa33;
+    text-decoration: none;
+}

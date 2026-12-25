@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAKA — Cek &amp; Ekspor Data Lokal</title>
+<style>
+:root{color-scheme:light;--paper:#f3f0e7;--ink:#171717;--lime:#d5fa33;--line:#d2cfc5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 55px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.08;letter-spacing:-.055em;margin:12px 0 10px}
+.brand{font-weight:800;letter-spacing:-.03em}.brand i{display:inline-block;width:11px;height:15px;background:var(--lime);border-right:2px solid var(--ink);transform:skew(-22deg);margin-right:5px}
+p{margin:0 0 12px}.muted{color:#555750;font-size:14px}
+.card{background:#fffdfa;border:1px solid var(--line);border-radius:19px;padding:20px;margin-top:20px}
+#status{padding:13px 15px;background:#eaf3bf;border:1px solid #aebc78;border-radius:11px;overflow-wrap:anywhere;margin-top:16px}
+#status.warning{background:#fff3d9;border-color:#ceaa65}
+#status.error{background:#ffe7e3;border-color:#d6a39a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{padding:12px;border:1px solid var(--line);border-radius:10px;background:#f6f4ec}
+.stat span{display:block;color:#52554d;font-size:12px;font-weight:600}.stat strong{font-size:22px;overflow-wrap:anywhere}
+h2{font-size:20px;letter-spacing:-.035em;margin:0 0 13px}
+dl{margin:0}dt{font-size:12px;font-weight:700;color:#595c50;margin-top:15px;text-transform:uppercase}dd{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+ul{padding-left:20px;margin-bottom:0}
+button{font:700 15px system-ui,sans-serif;color:var(--ink);background:var(--lime);border:1px solid var(--ink);border-radius:100px;padding:13px 20px;cursor:pointer}
+button.secondary{background:transparent}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+[hidden]{display:none!important}
+code{font-size:13px;overflow-wrap:anywhere}
+</style>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="api.js"></script>
+</head>
+<body>
+<main>
+<div class="brand"><i aria-hidden="true"></i>RAKA</div>
+<h1>Cek &amp; ekspor data lokal.</h1>
+<p class="muted">Alat ini hanya membaca data dari browser dan membuat salinan untuk GitHub. Tidak menghapus atau mengubah data dashboard.</p>
+<div id="status" role="status">Memeriksa data…</div>
+<section class="card" id="preview" hidden>
+<h2>Data yang akan diunduh</h2>
+<div class="grid">
+<div class="stat"><span>Proyek dipublikasikan</span><strong id="projects"></strong></div>
+<div class="stat"><span>Foto galeri</span><strong id="gallery"></strong></div>
+<div class="stat"><span>Pengalaman</span><strong id="journey"></strong></div>
+<div class="stat"><span>Ukuran ekspor</span><strong id="size"></strong></div>
+</div>
+<dl><dt>Nama</dt><dd id="name"></dd><dt>Profesi</dt><dd id="role"></dd><dt>Deskripsi hero</dt><dd id="bio"></dd><dt>Tentang saya</dt><dd id="about"></dd><dt>Deskripsi tambahan</dt><dd id="extra"></dd><dt>Proyek</dt><dd><ul id="project-list"></ul></dd></dl>
+</section>
+<section class="card">
+<h2>Unduh setelah datanya benar</h2>
+<p>Pastikan profesi, jumlah foto, dan proyek sesuai preview terbaru. Jika benar, unduh salinan ini, ubah namanya menjadi <code>data.js</code>, lalu ganti file lama di folder project dan unggah ke GitHub.</p>
+<div class="actions"><button type="button" id="download" disabled>Unduh data terbaru</button><button type="button" id="refresh" class="secondary">Cek ulang data</button></div>
+<p class="muted" id="filename" aria-live="polite"></p>
+<p class="muted">Jangan upload halaman alat cek ini ke repository. Jangan reset pratinjau jika isi belum sesuai.</p>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const isLocal=['127.0.0.1','localhost','[::1]','::1'].includes(location.hostname)&&/^https?:$/.test(location.protocol);
+let exportText='';
+const setStatus=(message,kind='')=>{$('status').textContent=message;$('status').className=kind};
+const value=(id,text)=>{$(id).textContent=String(text??'').trim()||'(Kosong)'};
+async function inspect(){
+ exportText='';$('download').disabled=true;$('preview').hidden=true;$('filename').textContent='';
+ if(!isLocal){setStatus('Buka halaman ini menggunakan Live Server di komputer kamu, dengan alamat dan port yang sama seperti preview yang sudah benar. Jangan buka lewat file:// atau GitHub.','error');return}
+ const A=window.PortfolioAPI;
+ if(!A||!window.DEFAULT_PORTFOLIO){setStatus('File project tidak ditemukan. Taruh cek-data.html di folder yang sama dengan index.html, data.js, dan api.js.','error');return}
+ if(A.live){setStatus('Project memakai mode online. Alat ini khusus data pratinjau lokal dan tidak mencoba mengekspor dari backend.','warning');return}
+ try{
+  const local=localStorage.getItem('raka-portfolio-preview-v1');
+  const d=await A.getData(false);
+  if(!d||!d.profile||!Array.isArray(d.projects))throw Error('Struktur data tidak valid.');
+  const profile={...d.profile};
+  const projects=d.projects.filter(p=>p.status==='published');
+  const publicData={profile,projects};
+  exportText='window.DEFAULT_PORTFOLIO = '+JSON.stringify(publicData,null,2)+';\n';
+  const bytes=new Blob([exportText]).size;
+  const gallery=Array.isArray(profile.gallery)?profile.gallery.filter(x=>x&&(x.useProfile||A.safeUrl(x.image,true))).slice(0,6).length:0;
+  value('name',profile.name);value('role',profile.role);value('bio',profile.bio);value('about',profile.about);value('extra',profile.extra);
+  value('gallery',gallery||1);value('projects',projects.length);value('journey',Array.isArray(profile.journey)?profile.journey.length:0);
+  value('size',bytes>=1048576?(bytes/1048576).toFixed(2)+' MB':Math.round(bytes/1024)+' KB');
+  const list=$('project-list');list.textContent='';projects.forEach(project=>{const li=document.createElement('li');li.textContent=String(project.title||'Tanpa judul');list.appendChild(li)});
+  if(!projects.length){const li=document.createElement('li');li.textContent='Tidak ada proyek dipublikasikan.';list.appendChild(li)}
+  $('preview').hidden=false;$('download').disabled=false;
+  if(!local){setStatus('Tidak ada data edit tersimpan pada alamat '+location.origin+'. Yang terlihat adalah isi data.js bawaan. Jika preview lain sudah benar, buka alat ini dengan host dan port yang sama, di profil browser yang sama.','warning')}
+  else{
+   const raw=JSON.parse(local),defaultData=window.DEFAULT_PORTFOLIO;
+   const same=JSON.stringify(raw.profile)===JSON.stringify(defaultData.profile)&&JSON.stringify(raw.projects)===JSON.stringify(defaultData.projects);
+   setStatus(same?'Data browser sama dengan data.js bawaan. Pastikan ini benar-benar isi yang ingin dipublikasikan.':'Data browser ditemukan di '+location.origin+'. Periksa ringkasan di bawah sebelum mengunduh.',same?'warning':'');
+  }
+ }catch(e){exportText='';$('download').disabled=true;setStatus('Data tidak dapat dibaca. Jangan reset dashboard. '+String(e.message||e),'error')}
+}
+$('download').addEventListener('click',()=>{
+ if(!exportText)return;
+ const stamp=new Date().toISOString().replace(/[^0-9]/g,'').slice(0,14);
+ const filename='data-terbaru-'+stamp+'.js';
+ const href=URL.createObjectURL(new Blob([exportText],{type:'text/javascript;charset=utf-8'})),a=document.createElement('a');a.href=href;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);
+ $('filename').textContent='Unduhan dibuat: '+filename+'. Buka Ctrl + J, lalu ubah nama menjadi data.js sebelum mengganti file lama.';
+});
+$('refresh').addEventListener('click',inspect);
+inspect();
+})();
+</script>
+</body>
+</html>
